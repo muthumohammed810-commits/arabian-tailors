@@ -14,6 +14,7 @@ export default function HomePage({ products, stitchingProducts, settings, style,
   const featured = availableProducts.find((product) => product.category.toLowerCase() === 'kandura')
     || availableProducts.find((product) => product.category.toLowerCase() === 'abaya')
     || availableProducts[0];
+  const abaya = availableProducts.find((product) => product.category.toLowerCase() === 'abaya');
   const brand = settings.storeName?.trim() || 'Arabian Tailors';
 
   return (
@@ -21,7 +22,7 @@ export default function HomePage({ products, stitchingProducts, settings, style,
       <div className="at-glow" aria-hidden="true" />
       <Nav brand={brand} />
       <main className="at-wrap" id="top">
-        <Hero featured={featured} />
+        <Hero featured={featured} abaya={abaya} />
         <Collection products={products} stitchingProducts={stitchingProducts} catalogState={catalogState} onRetry={onRetry} />
         <HowItWorks />
       </main>

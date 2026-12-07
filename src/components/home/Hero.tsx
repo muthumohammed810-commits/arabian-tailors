@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { HomeProduct } from './types';
 import { productHref } from './types';
 
-export default function Hero({ featured }: { featured?: HomeProduct }) {
+export default function Hero({ featured, abaya }: { featured?: HomeProduct; abaya?: HomeProduct }) {
   return (
     <section className="at-hero" aria-labelledby="at-hero-title">
       <div className="at-hero-copy">
@@ -11,8 +11,9 @@ export default function Hero({ featured }: { featured?: HomeProduct }) {
         <h1 id="at-hero-title">Tailoring,<br /><i>refined.</i></h1>
         <p className="at-lede">Precision-crafted kanduras and traditional garments, tailored to your measurements and your style.</p>
         <div className="at-cta">
-          <Link className="at-btn at-gold" href="/customize">Start customizing <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          <a className="at-btn at-glass at-clear" href="#collection">View collection</a>
+          <a className="at-btn at-glass at-clear" href="#collection">Explore collection <ArrowRight size={15} aria-hidden="true" /></a>
+          <Link className="at-btn at-gold" href="/customize">Design your Kandura <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <Link className="at-hero-abaya" href={abaya ? productHref(abaya) : '/customize?productType=Abaya'}>Explore the Abaya <ArrowRight size={14} aria-hidden="true" /></Link>
         </div>
       </div>
 
