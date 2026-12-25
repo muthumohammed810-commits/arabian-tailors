@@ -13,5 +13,6 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "arabian-tailors-cloudflare-preview-test"
     }
-  ]
+  ],
+  "previews": {}
 }
