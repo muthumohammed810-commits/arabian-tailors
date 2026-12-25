@@ -11,3 +11,7 @@ work/
 
 .vercel
 .env*
+
+# Cloudflare Workers build output
+.open-next/
+.wrangler/

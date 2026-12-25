@@ -729,3 +729,133 @@ body{background:var(--ink);color:var(--ivory);font-family:var(--font-ui),Arial,s
 .abaya-product-model-list{grid-column:1/-1;display:grid;gap:10px;margin:0 12px 12px;padding-top:12px;border-top:1px solid var(--line)}.abaya-product-model-list>header{display:flex;align-items:center;justify-content:space-between;gap:10px}.abaya-product-model-list>header>div{display:grid;gap:4px}.abaya-product-model-list>header b{font:400 17px var(--font-display),Georgia,serif}.abaya-product-model-list>header small,.abaya-model-admin-copy small{color:var(--muted);font-size:10px;line-height:1.45}.abaya-product-model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:12px}.abaya-product-model-card{min-width:0}.abaya-product-model-grid .kandura-model-admin-image{min-height:155px}.abaya-product-model-grid .kandura-model-admin-copy small,.abaya-model-admin-copy small{overflow-wrap:anywhere}.abaya-model-admin-grid{margin-top:2px}.abaya-management-panel>.panel-heading{align-items:flex-start}.abaya-model-admin-card{grid-template-rows:minmax(150px,auto) 1fr auto}.abaya-model-admin-image{min-height:155px}.abaya-model-admin-image img{width:100%;max-height:320px;object-fit:contain}.abaya-model-admin-copy{min-width:0}.abaya-model-admin-copy small{overflow-wrap:anywhere}.abaya-model-admin-actions{gap:6px}.abaya-model-admin-actions .admin-btn{min-height:30px}
 @media(max-width:620px){.abaya-product-model-list{margin-inline:9px}.abaya-product-model-list>header{align-items:flex-start;flex-direction:column}.abaya-product-model-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}.abaya-product-model-grid .kandura-model-admin-image,.abaya-model-admin-image{min-height:120px}.abaya-model-admin-actions{justify-content:flex-start}.abaya-model-admin-actions .admin-btn{min-height:32px;flex:1 1 auto}}
 .product-customization-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.model-measurement-toggle{display:grid;gap:3px;flex:1;min-width:0;padding:4px;border:0;background:transparent;color:#383932;text-align:left;cursor:pointer}.model-measurement-toggle span{font-size:10px;font-weight:650;overflow-wrap:anywhere}.model-measurement-toggle small{color:#797a71;font-size:8px;line-height:1.4}.model-measurement-toggle:focus-visible{outline:2px solid #b69a5d;outline-offset:2px}.product-option-expanded-editor{display:contents}.model-measurement-editor{padding:9px;background:#fff}
+
+
+/* Customer journey Liquid Glass treatment. Scoped to /customize so admin and
+   shared business interfaces retain their existing presentation and behavior. */
+.customizer-page{
+  --customizer-glass:rgba(255,255,255,.055);
+  --customizer-glass-strong:rgba(255,255,255,.075);
+  --customizer-glass-line:rgba(255,255,255,.14);
+  --customizer-glass-highlight:rgba(255,255,255,.16);
+  background:radial-gradient(560px 460px at 88% 7%,rgba(201,169,110,.18),transparent 72%),radial-gradient(700px 580px at 4% 48%,rgba(201,169,110,.07),transparent 72%),#0b0b0d;
+  color:var(--ivory);
+}
+.customizer-page .customizer-header{top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;height:auto;margin:10px 0 0;padding:0 16px;border:0!important;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.customizer-page .customizer-header-inner{width:min(1120px,100%);min-height:64px;gap:18px;padding:9px 22px;border:1px solid var(--customizer-glass-line);border-radius:999px;background:rgba(20,20,23,.68);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 var(--customizer-glass-highlight),0 16px 38px rgba(0,0,0,.32)}
+.customizer-page .customizer-header-inner .brand{font-family:var(--font-display),Georgia,serif;font-size:15px;letter-spacing:.16em;white-space:nowrap}
+.customizer-page .customizer-header-inner>.eyebrow,.customizer-page .customizer-header-inner>.subtle{font-size:9px;letter-spacing:.15em;text-align:right}
+.customizer-page .customizer-shell{max-width:1160px;padding-top:clamp(34px,5vw,64px)}
+.customizer-page .customizer-shell>a:first-child{display:inline-flex;align-items:center;gap:5px;color:#c5c0b6;transition:color .2s ease}
+.customizer-page .customizer-shell>a:first-child:hover{color:var(--gold)}
+.customizer-page .customizer-intro{padding:clamp(30px,5vw,54px) 0 30px}
+.customizer-page .customizer-intro .eyebrow{letter-spacing:.22em}
+.customizer-page .customizer-intro h1{font-size:clamp(52px,8vw,88px);letter-spacing:-.045em}
+.customizer-page .customizer-intro h1 i{color:var(--gold)}
+.customizer-page .customizer-intro>p{margin-inline:auto;color:#c0bbb1;font-size:13px}
+.customizer-page .customizer-progress{max-width:820px;margin-bottom:clamp(24px,4vw,36px)}
+.customizer-page .customizer-progress-labels{gap:7px;justify-content:center;overflow-x:auto;padding:2px 2px 9px;scrollbar-width:thin;scrollbar-color:rgba(201,169,110,.55) transparent}
+.customizer-page .customizer-progress-labels>span{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid var(--customizer-glass-line)!important;border-radius:50%;background:var(--customizer-glass);color:#aaa69d;font-size:9px;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.customizer-page .customizer-progress-track{height:3px;border-radius:999px;background:rgba(255,255,255,.1)!important;overflow:hidden}
+.customizer-page .customizer-progress-track>div{height:100%;border-radius:inherit;background:linear-gradient(90deg,#a98a4f,var(--gold),#ecd7a8)!important;box-shadow:0 0 16px rgba(201,169,110,.38)}
+.customizer-page .customizer-current-step{margin-top:15px;font-size:8px;letter-spacing:.19em}
+.customizer-page .customize-layout{gap:clamp(16px,2.4vw,28px)}
+.customizer-page .customizer-panel,.customizer-page .customizer-summary{border:1px solid var(--customizer-glass-line)!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 24px 64px rgba(0,0,0,.3)!important}
+.customizer-page .customizer-panel{padding:clamp(20px,4vw,44px)!important}
+.customizer-page .customizer-summary{padding:clamp(18px,2.5vw,26px)!important}
+.customizer-page .customizer-step-title{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.035em}
+.customizer-page .customizer-panel>.subtle,.customizer-page .customer-measurement-panel>.subtle{color:#c0bbb1}
+.customizer-page .customizer-total{color:var(--ivory);letter-spacing:-.035em}
+.customizer-page .summary-separator{border-color:var(--customizer-glass-line)}
+.customizer-page .selected-garment-card,.customizer-page .customizer-choice,.customizer-page .fabric-choice,.customizer-page .abaya-product-choice,.customizer-page .abaya-reference-upload,.customizer-page .custom-measurement-panel,.customizer-page .customer-measurement-guides,.customizer-page .customer-measurement-video,.customizer-page .checkout-price-breakdown,.customizer-page .payment-order-summary,.customizer-page .payment-upi-panel,.customizer-page .order-confirmation,.customizer-page .customer-measurement-guide-grid figure,.customizer-page .confirmation-reference,.customizer-page .confirmation-status,.customizer-page .payment-choices button,.customizer-page .payment-qr,.customizer-page .customizer-notice,.customizer-page .payment-security{border-color:var(--customizer-glass-line)!important;border-radius:20px;background:var(--customizer-glass)!important;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+.customizer-page .selected-garment-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.customizer-page .selected-garment-visual,.customizer-page .selected-garment-visual img,.customizer-page .product-image-gallery{border-radius:15px;overflow:hidden}
+.customizer-page .customizer-choice,.customizer-page .fabric-choice,.customizer-page .payment-choices button{transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease}
+.customizer-page .customizer-choice:hover,.customizer-page .fabric-choice:hover:not(:disabled),.customizer-page .payment-choices button:hover:not(:disabled){border-color:rgba(201,169,110,.48)!important;background:var(--customizer-glass-strong)!important;transform:translateY(-2px)}
+.customizer-page .customizer-choice.selected,.customizer-page .fabric-choice.selected,.customizer-page .payment-choices button.selected{border-color:var(--gold)!important;background:rgba(201,169,110,.1)!important;box-shadow:0 0 0 1px rgba(201,169,110,.12),inset 0 1px 0 rgba(255,255,255,.08)}
+.customizer-page .customizer-choice-image{border-radius:14px 14px 0 0;background-color:#171719}
+.customizer-page .customizer-choice-copy{padding:15px}
+.customizer-page .abaya-product-choice{overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 36px rgba(0,0,0,.18)}
+.customizer-page .abaya-product-choice:hover{border-color:rgba(201,169,110,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 22px 44px rgba(0,0,0,.3)}
+.customizer-page .abaya-product-choice.selected{border-color:var(--gold)!important;background:rgba(201,169,110,.1)!important}
+.customizer-page .abaya-product-choice-image{border-radius:19px 19px 0 0}
+.customizer-page .abaya-product-choice-thumbnails button{border-radius:7px;overflow:hidden}
+.customizer-page .abaya-product-choice-copy{padding:17px}
+.customizer-page .abaya-empty-state{border-radius:18px;background:var(--customizer-glass)}
+.customizer-page .dynamic-option-choice{border-color:var(--customizer-glass-line);border-radius:16px;background:var(--customizer-glass);transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.customizer-page .dynamic-option-choice:hover:not(:disabled){border-color:rgba(201,169,110,.48);background:var(--customizer-glass-strong);transform:translateY(-2px)}
+.customizer-page .dynamic-option-choice.selected{border-color:var(--gold);background:rgba(201,169,110,.1)}
+.customizer-page .dynamic-option-image,.customizer-page .dynamic-option-fallback,.customizer-page .dynamic-option-color-swatch{border-radius:12px}
+.customizer-page .dynamic-option-fallback.color-fallback{border-radius:50%}
+.customizer-page .measurement-grid{gap:clamp(12px,2vw,18px)}
+.customizer-page .customer-measurement-field{padding:14px;border:1px solid var(--customizer-glass-line);border-radius:16px;background:var(--customizer-glass)}
+.customizer-page .customer-measurement-reference-photo{border-radius:12px}
+.customizer-page .measurement-input{gap:8px;align-items:center}
+.customizer-page .measurement-input input{border-radius:12px!important}
+.customizer-page .measurement-input>span{color:#c0bbb1}
+.customizer-page .abaya-reference-upload{background:radial-gradient(ellipse at 100% 0,rgba(201,169,110,.12),transparent 48%),rgba(255,255,255,.045)!important}
+.customizer-page .abaya-reference-preview,.customizer-page .customer-measurement-guide-grid img,.customizer-page .customer-measurement-video video{border-radius:14px}
+.customizer-page input:not([type=checkbox]):not([type=file]),.customizer-page textarea,.customizer-page select{border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important;background:rgba(8,8,10,.5)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.customizer-page input:focus,.customizer-page textarea:focus,.customizer-page select:focus{border-color:rgba(201,169,110,.72)!important;outline:2px solid rgba(201,169,110,.22)!important;outline-offset:1px}
+.customizer-page input[type=checkbox],.customizer-page input[type=radio]{accent-color:var(--gold)}
+.customizer-page .btn{border-radius:999px;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.customizer-page .btn:not(:disabled):hover{box-shadow:0 10px 28px rgba(201,169,110,.2)}
+.customizer-page .btn-outline{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.customizer-page .btn-outline:hover:not(:disabled){border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:var(--ivory)}
+.customizer-page .customizer-nav .btn{min-height:48px;padding-inline:clamp(16px,2.4vw,26px)}
+.customizer-page .checkout-price-breakdown,.customizer-page .payment-order-summary,.customizer-page .payment-upi-panel,.customizer-page .order-confirmation{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 42px rgba(0,0,0,.22)}
+.customizer-page .payment-order-total{border-color:var(--customizer-glass-line)}
+.customizer-page .payment-qr-checkout img{border-radius:12px}
+.customizer-page .customer-measurement-guides,.customizer-page .customer-measurement-video,.customizer-page .custom-measurement-panel{padding:clamp(12px,2vw,18px)}
+.customizer-page .customer-measurement-guide-grid figure{overflow:hidden}
+.customizer-page .customer-measurement-guide-grid img{border:0}
+.customizer-page .confirmation-icon{border-radius:50%;background:rgba(201,169,110,.08)}
+.customizer-page .confirmation-status,.customizer-page .confirmation-reference{border-radius:14px}
+.customizer-page .confirmation-copy{border-radius:999px}
+.customizer-page .confirmation-next-step,.customizer-page .confirmation-payment-pending{border-radius:0 12px 12px 0}
+.customizer-page .customizer-footer{border-color:var(--customizer-glass-line)}
+@media(max-width:760px){
+  .customizer-page .customizer-header{top:calc(env(safe-area-inset-top,0px) + 7px);margin-top:7px;padding-inline:10px}
+  .customizer-page .customizer-header-inner{min-height:56px;padding:8px 15px;gap:8px}
+  .customizer-page .customizer-header-inner .brand{font-size:12px;letter-spacing:.11em}
+  .customizer-page .customizer-shell{padding-top:27px}
+  .customizer-page .customizer-intro{padding-top:28px}
+  .customizer-page .customizer-progress-labels{justify-content:flex-start}
+  .customizer-page .customizer-panel,.customizer-page .customizer-summary{border-radius:22px!important}
+  .customizer-page .customizer-summary{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 34px rgba(0,0,0,.24)!important}
+  .customizer-page .customizer-nav{gap:9px}
+  .customizer-page .customizer-nav .btn{flex:1 1 0;min-width:0;padding-inline:12px}
+}
+@media(max-width:480px){
+  .customizer-page .customizer-header-inner{padding-inline:13px}
+  .customizer-page .customizer-header-inner .brand{font-size:10px;letter-spacing:.09em}
+  .customizer-page .customizer-header-inner>.eyebrow{font-size:7px;letter-spacing:.1em}
+  .customizer-page .customizer-intro h1{font-size:clamp(46px,13vw,60px)}
+  .customizer-page .customizer-panel{padding:19px 15px!important}
+  .customizer-page .abaya-product-choice-copy{padding:14px}
+  .customizer-page .customer-measurement-field{padding:11px}
+  .customizer-page .customizer-nav{flex-wrap:wrap}
+  .customizer-page .customizer-nav .btn{flex:1 1 145px}
+}
+@media(prefers-reduced-motion:reduce){.customizer-page *,.customizer-page *::before,.customizer-page *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Remaining customer journey controls, kept inside the customer route scope. */
+.customizer-page .color-choices button{border-radius:16px;padding:8px 5px;transition:background .2s ease,transform .2s ease}
+.customizer-page .color-choices button:hover{background:rgba(255,255,255,.055);transform:translateY(-2px)}
+.customizer-page .color-choices button>span{box-shadow:0 6px 18px rgba(0,0,0,.24);transition:outline-color .2s ease,transform .2s ease}
+.customizer-page .color-choices button[aria-pressed=true]>span{outline-color:var(--gold);transform:scale(1.05)}
+.customizer-page .timing-choices button{border-color:var(--customizer-glass-line);border-radius:20px;background:var(--customizer-glass);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.customizer-page .timing-choices button:hover:not(:disabled){border-color:rgba(201,169,110,.48);background:var(--customizer-glass-strong);transform:translateY(-2px)}
+.customizer-page .timing-choices button.selected{border-color:var(--gold);background:rgba(201,169,110,.1);box-shadow:0 0 0 1px rgba(201,169,110,.12)}
+.customizer-page .price-estimate{border-color:var(--customizer-glass-line);border-radius:20px;background:var(--customizer-glass);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+.customizer-page .price-estimate-total{border-color:var(--customizer-glass-line)}
+.customizer-page .custom-reference-payment-highlights>section{border-color:var(--customizer-glass-line);border-radius:18px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+.customizer-page .custom-reference-payment-highlights .custom-reference-refund{border-color:rgba(169,191,150,.25);background:rgba(169,191,150,.055)}
+.customizer-page .custom-reference-notice{border-radius:16px;background:rgba(201,169,110,.065)}
+.customizer-page .model-option-details,.customizer-page .inline-custom-measurements{border-color:var(--customizer-glass-line);border-radius:16px;background:var(--customizer-glass);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.customizer-page .model-option-gallery img{border-color:var(--customizer-glass-line);border-radius:12px}
+.customizer-page .fabric-swatch{border:1px solid rgba(255,255,255,.16);border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.customizer-page .design-review>div{border-color:var(--customizer-glass-line)}
+.customizer-page .checkout-error{border-radius:14px}
+.customizer-page .customizer-note textarea{border-radius:14px}
+@media(max-width:640px){.customizer-page .custom-reference-payment-highlights>section{border-radius:16px}}
